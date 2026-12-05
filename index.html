@@ -170,7 +170,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.5'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.6'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -387,7 +387,8 @@ async function ensureAuth(){
  uid=session.user.id;return sb}
 async function pull(c){
  const me=await c.from('travelers').select('nickname,revoked').eq('user_id',uid).maybeSingle();if(me.error)throw me.error;
- if(!me.data){S.joined=false;return}
+ /* Voyageur supprimé par l'admin : on oublie l'ancien état (même « désactivé ») et on repropose le surnom */
+ if(!me.data){S.joined=false;S.revoked=false;S.trip.id=null;S.exp=S.exp.filter(x=>!x.synced);S.topups=[];return}
  if(me.data.revoked){S.revoked=true;return}
  S.revoked=false;S.joined=true;S.trip.greet=me.data.nickname;
  const t=await c.from('trips').select('id,destination,initial_amount_eur,eur_pln_rate,funder_name,funder_whatsapp').limit(1).single();if(t.error)throw t.error;
@@ -461,7 +462,7 @@ function installView(){
 function gate(){
  if(!LIVE){gate_.classList.remove('on');return}
  let html='';
- if(S.revoked)html=`<section class="gs"><div class="gi">🔒</div><h2>Accès désactivé</h2><p>L'organisateur du voyage a désactivé ce téléphone. Demande-lui un coup de main 🙂</p></section>`;
+ if(S.revoked)html=`<section class="gs"><div class="gi">🔒</div><h2>Accès désactivé</h2><p>L'organisateur du voyage a désactivé ce téléphone. Demande-lui un coup de main 🙂</p></section><button class="gnext" data-recheck>🔄 RÉESSAYER</button>`;
  else if(!S.joined&&!S.invite)html=`<section class="gs"><div class="gi">📲</div><h2>Bienvenue !</h2><p>Pour commencer, ouvre le lien d'invitation reçu sur WhatsApp.</p>
   <p class="lol">Ou colle-le ici :</p><input id="code" class="nick" placeholder="PAPA-XXXXX" autocapitalize="characters" autocomplete="off"><p class="err">${esc(joinErr)}</p></section><button class="gnext" data-code>CONTINUER 👉</button>`;
  else if(!S.joined&&!STANDALONE&&!S.installSkip)html=installView();
@@ -487,6 +488,7 @@ async function doJoin(){
 gate_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
  if('join' in b.dataset)doJoin();
  else if('install' in b.dataset){if(installEvt){const ev=installEvt;installEvt=null;ev.prompt();ev.userChoice.then(r=>{if(r.outcome==='accepted'){S.installSkip=true;save()}gate()}).catch(()=>gate())}}
+ else if('recheck' in b.dataset){b.textContent='Un instant…';trySync(0)}
  else if('later' in b.dataset){S.installSkip=true;save();gate()}
  else if('code' in b.dataset){const m=(document.getElementById('code')?.value||'').match(/PAPA-[A-Z0-9]{5}/i);
   if(m){S.invite=m[0].toUpperCase();joinErr='';save();if(!S.visitLogged){S.visitLogged=true;logEvent('visit')}}else joinErr='Je ne trouve pas de code PAPA-XXXXX dans ce texte 🤔';gate()}});
