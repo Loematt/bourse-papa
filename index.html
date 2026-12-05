@@ -170,7 +170,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.9'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.10'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -459,7 +459,7 @@ function installView(){
     <li><span>🧡</span>Ouvre la bourse avec la nouvelle icône</li></ol>`
   :installEvt?''
   :`<ol class="steps"><li><span>⋮</span>Appuie sur les <b>3 points</b> en haut à droite</li><li><span>${ADD_IC}</span>Choisis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b></li><li><span>🧡</span>Ouvre la bourse avec la nouvelle icône</li></ol>`;
- return `<section class="gs"><div class="gi">📲</div><h2>Mets la bourse à Papa sur ton écran d'accueil</h2><p class="lol">Admire les ralentis d'artiste sur la création de l'icône d'appli 🤗</p>${steps}</section>
+ return `<section class="gs"><div class="gi">📲</div><h2>Mets La bourse de Papa sur ton écran d'accueil</h2><p class="lol">Admire les ralentis d'artiste sur la création de l'icône d'appli 🤗</p>${steps}</section>
   ${installEvt?`<button class="gnext" data-install>📲 INSTALLER L'APPLI</button>`:''}<button class="later" data-later>${installEvt?'Plus tard':IOS?"C'est fait, ou plus tard 👉":"C'est fait, ou plus tard 👉"}</button>`;
 }
 function gate(){
