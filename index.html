@@ -170,7 +170,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.7'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.9'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -211,7 +211,9 @@ function sample(){
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=LIVE?{live:true,trip:{name:'Pologne',greet:'',initial:0,rate:4.25,papa:'Papa'},topups:[],exp:[],events:[]}:sample();
-S.events=S.events||[];S.exp=S.exp.filter(x=>x.kind!=='cash');S.exp.forEach(x=>{x.kind=x.kind||'card'});
+S.events=S.events||[];
+/* v1.5 pouvait garder « désactivé » sans être inscrit : on efface cet état bloquant */
+if(S.revoked&&!S.joined)S.revoked=false;S.exp=S.exp.filter(x=>x.kind!=='cash');S.exp.forEach(x=>{x.kind=x.kind||'card'});
 const save=()=>{const w=()=>localStorage.setItem(KEY,JSON.stringify(S));
  try{w();return true}catch(e){
   /* Mémoire du téléphone pleine : on retire les photos déjà envoyées (elles reviennent par lien sécurisé) */
@@ -430,7 +432,7 @@ async function sync(){
     x.synced=true;delete x.hold;save()}
    if(S.exp.some(x=>!x.synced&&x.hold>Date.now()))trySync(9500);
   }
-  if(S.joined)await pull(c);
+  if(S.joined||S.revoked)await pull(c);
   lastErr='';
  }catch(e){lastErr=String(e&&e.message||e);console.warn('Synchro :',lastErr)}
  finally{syncing=false;save();if(!sheet.classList.contains('on')||!sIn.querySelector('[data-k]'))render();gate();if(again){again=false;trySync(1000)}}
@@ -455,10 +457,9 @@ function installView(){
     <li><span>${ADD_IC}</span>Fais défiler et choisis <b>Sur l'écran d'accueil</b></li>
     <li><span class="okb">Ajouter</span>Appuie sur <b>Ajouter</b> en haut à droite</li>
     <li><span>🧡</span>Ouvre la bourse avec la nouvelle icône</li></ol>`
-  :installEvt?`<p>Un seul appui et la bourse aura sa propre icône, comme une vraie appli.</p>`
+  :installEvt?''
   :`<ol class="steps"><li><span>⋮</span>Appuie sur les <b>3 points</b> en haut à droite</li><li><span>${ADD_IC}</span>Choisis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b></li><li><span>🧡</span>Ouvre la bourse avec la nouvelle icône</li></ol>`;
- return `<section class="gs"><div class="gi">📲</div><h2>Mets la bourse sur ton écran d'accueil !</h2>${steps}
-  <p class="lol">Comme ça, plus besoin de chercher le lien WhatsApp. Promis, elle ne prend pas plus de place qu'une photo de chat 🐱</p></section>
+ return `<section class="gs"><div class="gi">📲</div><h2>Mets la bourse à Papa sur ton écran d'accueil</h2><p class="lol">Admire les ralentis d'artiste sur la création de l'icône d'appli 🤗</p>${steps}</section>
   ${installEvt?`<button class="gnext" data-install>📲 INSTALLER L'APPLI</button>`:''}<button class="later" data-later>${installEvt?'Plus tard':IOS?"C'est fait, ou plus tard 👉":"C'est fait, ou plus tard 👉"}</button>`;
 }
 function gate(){
