@@ -65,6 +65,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 [hidden]{display:none!important}
 .scroll{overflow-x:auto}
 a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:500;text-decoration:none;background:var(--or);color:#3A2E2A}
+.fun{display:grid;gap:12px;margin:6px 0 4px}.fun div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.fun b{font-size:24px;font-variant-numeric:tabular-nums}.fun i{grid-column:1/-1;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:block}.fun i s{display:block;height:100%;background:var(--or);border-radius:99px}
 .link{font-size:clamp(16px,2.4vw,20px);font-weight:500;overflow-wrap:anywhere;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 4px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -84,7 +86,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
 </head>
 <body>
 <header class="purse"><div class="wrap">
-  <div class="top"><span id="tripTitle">La bourse de Papa</span><span><span class="mode" id="mode">Démo</span> <span class="mode" id="ver" title="Version de l'espace admin">v1.4</span></span></div>
+  <div class="top"><span id="tripTitle">La bourse de Papa</span><span><span class="mode" id="mode">Démo</span> <span class="mode" id="ver" title="Version de l'espace admin">v1.5</span></span></div>
   <div class="big" id="bal">— €</div>
   <div class="pln" id="balPln">Solde restant</div>
   <div class="gauge" aria-hidden="true"><i id="gauge" style="width:0"></i></div>
@@ -179,6 +181,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
       <p class="hint" style="margin-top:0">Un seul lien pour tout le monde. En l'ouvrant, chaque voyageur écrit seulement son surnom (« Maman »). L'appli l'accueillera par « Salut Maman ! 👋 ».</p>
       <div id="invBox"></div>
     </div>
+    <div class="card"><h2>Suivi du lien</h2><div id="funnel"></div></div>
     <div class="card"><h2>Voyageurs inscrits</h2><div id="travList"></div></div>
   </section>
 </main>
@@ -215,6 +218,7 @@ function demoEvents(){
   const ev = [], maman = [3,4,5,3,6,4,2,5,4,3], julie = [5,3,2,1,0,1,0,2,0,1];
   maman.forEach((n,k)=>{ for(let j=0;j<n;j++) ev.push({user_id:'u-maman', kind:'open', occurred_at:`2027-05-${String(14+k).padStart(2,'0')}T${String(8+j*3).padStart(2,'0')}:${String(7*j+k).padStart(2,'0')}:00`}); });
   julie.forEach((n,k)=>{ for(let j=0;j<n;j++) ev.push({user_id:'u-julie', kind:'open', occurred_at:`2027-05-${String(14+k).padStart(2,'0')}T${String(10+j*4).padStart(2,'0')}:${String(5*j+k).padStart(2,'0')}:00`}); });
+  ev.push({user_id:'u-maman', kind:'visit', occurred_at:'2027-05-02T18:28:00'},{user_id:'u-julie', kind:'visit', occurred_at:'2027-05-03T08:05:00'},{user_id:'u-anon1', kind:'visit', occurred_at:'2027-05-04T21:40:00'},{user_id:'u-maman', kind:'installed', occurred_at:'2027-05-02T18:35:00'});
   ev.push({user_id:'u-maman', kind:'merci', occurred_at:'2027-05-16T21:10:00'},{user_id:'u-maman', kind:'merci', occurred_at:'2027-05-20T22:00:00'},{user_id:'u-julie', kind:'merci', occurred_at:'2027-05-18T19:30:00'});
   return ev;
 }
@@ -237,7 +241,7 @@ function demoData(){
   };
 }
 const Demo = {
-  key:'bourse-papa-demo-v8',
+  key:'bourse-papa-demo-v9',
   async load(){ try{ const j = localStorage.getItem(this.key); if(j) return JSON.parse(j);}catch{} return demoData(); },
   save(){ try{ localStorage.setItem(this.key, JSON.stringify(S)); }catch{} },
   async saveTrip(t){ Object.assign(S.trip,t); this.save(); },
@@ -337,9 +341,18 @@ function renderInvites(){
     <div class="row" style="margin-top:22px"><button class="sm" data-newlink="1">Créer un nouveau lien</button> <button class="sm dan" data-invoff="1">Fermer les inscriptions</button></div>
     <p class="hint">« Créer un nouveau lien » rend l'ancien inutilisable pour de nouvelles inscriptions. Les voyageurs déjà inscrits gardent leur accès.</p>`
     : `<p><span class="pill">Inscriptions fermées</span> Le lien ne permet plus de rejoindre le voyage. Les voyageurs déjà inscrits gardent leur accès.</p><div class="row"><button class="pri" data-invon="1">Rouvrir les inscriptions</button></div>`;
+  const ev = S.events || [], first = (uid, k) => ev.filter(e=>e.user_id===uid && e.kind===k).reduce((m,e)=>!m || e.occurred_at < m ? e.occurred_at : m, '');
+  const ids = new Set(S.travelers.map(v=>v.user_id));
+  const visitors = new Set([...ev.filter(e=>e.kind==='visit').map(e=>e.user_id), ...ids]);
+  const installed = new Set(ev.filter(e=>e.kind==='installed').map(e=>e.user_id));
+  const anon = [...visitors].filter(u=>!ids.has(u)).map(u=>({u, at:first(u,'visit')})).sort((a,b)=>a.at.localeCompare(b.at));
+  const steps = [['Ont ouvert le lien', visitors.size], ['Ont tapé leur surnom', ids.size], ['Ont installé l\'appli', installed.size]];
+  $('funnel').innerHTML = `<div class="fun">${steps.map(([t,n])=>`<div><span>${t}</span><b>${n}</b><i><s style="width:${visitors.size ? n/visitors.size*100 : 0}%"></s></i></div>`).join('')}</div>
+    ${anon.length ? `<p class="hint" style="margin-top:16px">Pas encore de surnom : ${anon.map((a,k)=>'visiteur ' + (k+1) + ' (lien ouvert ' + esc(dt(a.at)) + ')').join(', ')}. On ne connaît pas encore son nom : il apparaîtra dans la liste ci-dessous dès qu'il aura tapé son surnom.</p>` : ''}
+    <p class="hint">Chaque téléphone compte pour une personne. Une visite est comptée dès l'ouverture du lien, même sans surnom.</p>`;
   const l = S.travelers;
-  $('travList').innerHTML = l.length ? `<table class="stack"><thead><tr><th>Surnom</th><th>Inscrit le</th><th>État</th><th></th></tr></thead><tbody>${
-    l.map(v=>`<tr><td><b>${esc(v.nickname)}</b><br><span class="hint">« Salut ${esc(v.nickname)} ! 👋 »</span></td><td>${esc(dt(v.joined_at))}</td><td>${v.revoked?'<span class="pill">Désactivé</span>':'<span class="pill ok">Actif</span>'}</td><td class="num">${
+  $('travList').innerHTML = l.length ? `<table class="stack"><thead><tr><th>Surnom</th><th>Lien ouvert</th><th>Inscrit le</th><th>Appli installée</th><th>État</th><th></th></tr></thead><tbody>${
+    l.map(v=>`<tr><td><b>${esc(v.nickname)}</b><br><span class="hint">« Salut ${esc(v.nickname)} ! 👋 »</span></td><td>${esc(dt(first(v.user_id,'visit') || v.joined_at))}</td><td>${esc(dt(v.joined_at))}</td><td>${installed.has(v.user_id) ? '✓ ' + esc(dt(first(v.user_id,'installed'))) : '<span class="hint">Pas encore</span>'}</td><td>${v.revoked?'<span class="pill">Désactivé</span>':'<span class="pill ok">Actif</span>'}</td><td class="num">${
       v.revoked ? `<button class="sm" data-trvon="${esc(v.user_id)}">Réactiver</button>` : `<button class="sm dan" data-trvoff="${esc(v.user_id)}">Désactiver</button>`}</td></tr>`).join('')
   }</tbody></table><p class="hint">Un téléphone = une ligne. « Désactiver » coupe immédiatement l'accès de ce téléphone au voyage.</p>` : '<p class="empty">Personne n\'a encore rejoint le voyage. Partagez le lien ci-dessus.</p>';
 }
