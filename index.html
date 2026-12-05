@@ -170,7 +170,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.6'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.7'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -388,7 +388,9 @@ async function ensureAuth(){
 async function pull(c){
  const me=await c.from('travelers').select('nickname,revoked').eq('user_id',uid).maybeSingle();if(me.error)throw me.error;
  /* Voyageur supprimé par l'admin : on oublie l'ancien état (même « désactivé ») et on repropose le surnom */
- if(!me.data){S.joined=false;S.revoked=false;S.trip.id=null;S.exp=S.exp.filter(x=>!x.synced);S.topups=[];return}
+ if(!me.data){if(S.joined){/* l'admin a aussi effacé ses statistiques : on les renverra */S.visitLogged=false;S.installedLogged=false;
+  if(S.invite){S.visitLogged=true;logEvent('visit')}if(STANDALONE)markInstalled()}
+  S.joined=false;S.revoked=false;S.trip.id=null;S.exp=S.exp.filter(x=>!x.synced);S.topups=[];return}
  if(me.data.revoked){S.revoked=true;return}
  S.revoked=false;S.joined=true;S.trip.greet=me.data.nickname;
  const t=await c.from('trips').select('id,destination,initial_amount_eur,eur_pln_rate,funder_name,funder_whatsapp').limit(1).single();if(t.error)throw t.error;
