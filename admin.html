@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F28C38">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Admin Bourse">
 <title>Bourse de Papa – Admin</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjRjI4QzM4Ii8+PGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQzOCIgcng9IjE1MCIgcnk9IjEyIiBmaWxsPSIjM0EyRTJBIiBvcGFjaXR5PSIwLjE1Ii8+PHBhdGggZD0iTTk4IDMwMCBDNjYgMzAwIDYyIDI2NiA4NCAyNjIgQzEwMiAyNTkgMTAyIDI4NiA4MiAyODQiIHN0cm9rZT0iI0ZGRjZFOSIgc3Ryb2tlLXdpZHRoPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMTY2IiB5PSIzNjAiIHdpZHRoPSI0MiIgaGVpZ2h0PSI3MiIgcng9IjE2IiBmaWxsPSIjRUFEN0MwIi8+PHJlY3QgeD0iMzE4IiB5PSIzNjAiIHdpZHRoPSI0MiIgaGVpZ2h0PSI3MiIgcng9IjE2IiBmaWxsPSIjRUFEN0MwIi8+PHBhdGggZD0iTTMzNCAyMDYgTDM2NiAxNDYgTDM4MCAyMTQgWiIgZmlsbD0iI0M5NDg0OCIvPjxlbGxpcHNlIGN4PSIyNDgiIGN5PSIzMDAiIHJ4PSIxNTIiIHJ5PSIxMjAiIGZpbGw9IiNGRkY2RTkiLz48cmVjdCB4PSIxMzIiIHk9IjM3MiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkY2RTkiLz48cmVjdCB4PSIyODQiIHk9IjM3MiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkY2RTkiLz48cGF0aCBkPSJNMjk2IDIwMCBMMzE4IDEzMCBMMzUwIDIwNCBaIiBmaWxsPSIjRTI1RDVEIi8+PGVsbGlwc2UgY3g9IjQwMiIgY3k9IjMwNiIgcng9IjM4IiByeT0iMzQiIGZpbGw9IiNFMjVENUQiLz48ZWxsaXBzZSBjeD0iMzkxIiBjeT0iMzA2IiByeD0iNiIgcnk9IjExIiBmaWxsPSIjM0EyRTJBIi8+PGVsbGlwc2UgY3g9IjQxNCIgY3k9IjMwNiIgcng9IjYiIHJ5PSIxMSIgZmlsbD0iIzNBMkUyQSIvPjxwYXRoIGQ9Ik0zMTQgMjU4IEwyODAgMjUwIiBzdHJva2U9IiMzQTJFMkEiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMzA2IiB5PSIyNDQiIHdpZHRoPSI2MiIgaGVpZ2h0PSI0MCIgcng9IjE4IiBmaWxsPSIjM0EyRTJBIi8+PHBhdGggZD0iTTMyMCAyNTYgTDMzNCAyNTYiIHN0cm9rZT0iI0ZGRjZFOSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyIvPjxjaXJjbGUgY3g9IjMzNCIgY3k9IjMyMiIgcj0iMTYiIGZpbGw9IiNFMjVENUQiIG9wYWNpdHk9IjAuNDUiLz48cGF0aCBkPSJNMzQ2IDM1MCBRMzYyIDM2MiAzODAgMzUyIiBzdHJva2U9IiMzQTJFMkEiIHN0cm9rZS13aWR0aD0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjA2IiB5PSIxOTAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMzQTJFMkEiLz48ZyBzdHJva2U9IiNGRkY2RTkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTc4IDkyIEwxNjQgODIiLz48cGF0aCBkPSJNMTc0IDEyNCBMMTU2IDEyNCIvPjxwYXRoIGQ9Ik0zMTAgOTIgTDMyNCA4MiIvPjwvZz48Y2lyY2xlIGN4PSIyNDQiIGN5PSIxMTgiIHI9IjQ0IiBmaWxsPSIjRjZDNDUzIiBzdHJva2U9IiNGRkY2RTkiIHN0cm9rZS13aWR0aD0iOSIvPjxwYXRoIGQ9Ik0wIDM1IEMgLTYwIC01IC01MCAtNTUgLTIyIC01NSBDIC04IC01NSAwIC00NSAwIC0zNSBDIDAgLTQ1IDggLTU1IDIyIC01NSBDIDUwIC01NSA2MCAtNSAwIDM1IFoiIGZpbGw9IiNFMjVENUQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NCAxMjQpIHNjYWxlKDAuNDQpIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvME16azBZV1F6WXkweVpqSXhMVFJtWTJJdE9HRTJPQzFoTVRJek1UQmtNRE16TTJJQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFHVVk0MmVoanlPQjROQWlqUmhpTHlzQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRwaU1EVTJZV0ZrWWkxbU5XWTVMVFJtWXpjdFlqTXhPQzFtTUdOaU9EZzROV1kzTURCc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vSEkzdnQ2NTBVcFVDK29GZm9teDg1Z0FBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ09reDVUSCtsL0ttQ2FMQmcwYk8wWStYRkcyNEVkM1dLMUU0UTRlSExZK2FrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFKTVVpZ3M4VWs0UzZ6bDl6eUNONW5BQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUdrMDJrMWw2RnRDSlE4MGtUOW9hN28vU0ovSG5MeVRSWXQ0aFZ1dlpQY0NaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1Fkc1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pRek9UUmhaRE5qTFRKbU1qRXROR1pqWWkwNFlUWTRMV0V4TWpNeE1HUXdNek16WWk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pFMVlUZGlZakZpTFRsbE5tVXRORGd4TVMwNFpUUTRMV1V5TnpSaE16STFNalJoWlhKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0E2VEhsTWY2WDhxWUpvc0dEUnM3Umo1Y1ViYmdSM2RZclVUaERoNGN0ajVxSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dzRCsrc24vTnNVdWp1VTAyY3pvQjRMTVUvN2NxbjlMWTl3ZzFwZUx1eEpDaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ09EbUdQUUpqQ3o2a2Q1aFdmQmRLZUVjN1RDQ1k0eXpQKzlQdDNqMVp4RDUwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFIamxJa3FWcFpRWTVoSWU5QkU2bUZ1MmxWMTF4QWgzdGd1bVJQQTQxOUp1aDdEendaS0Nyck5JTlJUb0JRblB4ZFQ3b3VpU2JVUVhMKzRlUERZOEtjRT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +64,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .toast button{min-height:36px;padding:4px 12px;background:transparent;color:inherit;border-color:currentColor}
 [hidden]{display:none!important}
 .scroll{overflow-x:auto}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:500;text-decoration:none;background:var(--or);color:#3A2E2A}
+.link{font-size:clamp(16px,2.4vw,20px);font-weight:500;overflow-wrap:anywhere;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 4px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .kpi h3{font-size:20px;margin:0 0 2px}.kpi .last{font-size:14px;color:var(--mute);margin-bottom:12px}
@@ -167,13 +174,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </section>
 
   <section id="v-voyageurs" hidden>
-    <form class="card" id="invForm">
-      <h2>Inviter un voyageur</h2>
-      <p class="hint" style="margin-top:0">Une invitation par personne. Son prénom sert à l'accueil : « Salut Maman ! 👋 ». Le voyageur n'a qu'un code à saisir.</p>
-      <div class="grid"><label>Prénom d'accueil<input id="iName" required placeholder="Maman"></label></div>
-      <div class="row"><button class="pri">Créer le code</button></div>
-    </form>
-    <div class="card"><h2>Codes d'activation</h2><div id="invList"></div></div>
+    <div class="card">
+      <h2>Lien d'invitation</h2>
+      <p class="hint" style="margin-top:0">Un seul lien pour tout le monde. En l'ouvrant, chaque voyageur écrit seulement son surnom (« Maman »). L'appli l'accueillera par « Salut Maman ! 👋 ».</p>
+      <div id="invBox"></div>
+    </div>
+    <div class="card"><h2>Voyageurs inscrits</h2><div id="travList"></div></div>
   </section>
 </main>
 </div>
@@ -184,7 +190,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <script>
 /* Pour brancher la vraie base : renseignez l'URL et la clé "anon" de votre projet Supabase.
    Laissés vides, la page tourne en mode démo (données d'exemple dans ce navigateur). */
-const CONFIG = { supabaseUrl: 'https://gsxbhvleqqtcicdhhvqc.supabase.co', supabaseAnonKey: 'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5' };
+const CONFIG = { supabaseUrl: 'https://gsxbhvleqqtcicdhhvqc.supabase.co', supabaseAnonKey: 'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5', appUrl: 'https://loematt.github.io/bourse-papa/' };
 </script>
 <script>
 {
@@ -198,9 +204,9 @@ const day = s => s ? new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numer
 const waDigits = v => { let d = String(v||'').replace(/[^\d+]/g,''); if(d.startsWith('+')) d = d.slice(1); else if(d.startsWith('00')) d = d.slice(2); else if(/^0[1-9]\d{8}$/.test(d)) d = '33' + d.slice(1); return d.replace(/\D/g,''); };
 const waShow = d => d ? '+' + d : '';
 const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'x'+Date.now()+Math.random();
-const newCode = () => 'PAPA-' + Array.from({length:4},()=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*32)]).join('');
+const newCode = () => 'PAPA-' + Array.from({length:5},()=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*32)]).join('');
 
-let S = {trip:null, topups:[], expenses:[], invites:[], travelers:[], photos:{}};
+let S = {trip:null, topups:[], expenses:[], travelers:[], events:[], photos:{}};
 
 /* ---------- Démo : données d'exemple ---------- */
 const scene = (sky, ground, sun, label) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${sky}"/><circle cx="310" cy="80" r="38" fill="${sun}"/><path d="M0 210 L70 150 L130 190 L200 120 L280 180 L400 140 V300 H0Z" fill="${ground}" opacity=".75"/><path d="M0 240 H400 V300 H0Z" fill="${ground}"/><rect x="120" y="150" width="60" height="90" fill="#fff" opacity=".85"/><path d="M115 150 L150 112 L185 150Z" fill="#c8102e"/><text x="20" y="40" font-family="sans-serif" font-size="22" fill="#fff">${label}</text></svg>`);
@@ -213,7 +219,7 @@ function demoEvents(){
   return ev;
 }
 function demoData(){
-  const t = {id:'demo', destination:'Cracovie & Varsovie, Pologne', start_date:'2027-05-14', end_date:'2027-05-24', initial_amount_eur:1500, eur_pln_rate:4.25, funder_name:'Papa', funder_whatsapp:'33612345678'};
+  const t = {id:'demo', destination:'Cracovie & Varsovie, Pologne', start_date:'2027-05-14', end_date:'2027-05-24', initial_amount_eur:1500, eur_pln_rate:4.25, funder_name:'Papa', funder_whatsapp:'33612345678', invite_code:'PAPA-7K3Q5', invite_enabled:true};
   let n = 0; const e = (kind, d, h, p, eu, place, lat, lng, photo, note, cur='PLN') => ({id:uuid(), trip_id:'demo', created_by: n++ % 3 === 2 ? 'u-julie' : 'u-maman', kind, entered_currency:cur, amount_pln:p, amount_eur:eu, rate:4.25, occurred_at:`2027-05-${d}T${h}:00`, place, latitude:lat, longitude:lng, photo_path:photo, note, deleted_at:null});
   return {
     trip:t,
@@ -225,22 +231,20 @@ function demoData(){
       e('card','16','11:20',612,144.00,'Wieliczka',49.9833,20.0550,'p3','Mine de sel, 4 personnes','EUR'),
       e('card','18','13:00',96,22.59,'Zakopane',49.2992,19.9496,'p4','Oscypek et thé'),
       e('card','20','20:15',254,59.76,'Varsovie – Stare Miasto',52.2497,21.0122,'p5','Restaurant vieille ville')],
-    invites:[{code:'PAPA-7K3Q', greeting:'Maman', created_at:'2027-05-01T10:00:00', revoked:false},{code:'PAPA-M4XR', greeting:'Julie', created_at:'2027-05-01T10:02:00', revoked:false}],
-    travelers:[{user_id:'u-maman', invite_code:'PAPA-7K3Q', joined_at:'2027-05-02T18:30:00'},{user_id:'u-julie', invite_code:'PAPA-M4XR', joined_at:'2027-05-03T08:10:00'}],
+    travelers:[{user_id:'u-maman', nickname:'Maman', email:null, joined_at:'2027-05-02T18:30:00', revoked:false},{user_id:'u-julie', nickname:'Julie', email:'julie@example.com', joined_at:'2027-05-03T08:10:00', revoked:false}],
     events: demoEvents(),
     photos:{p1:scene('#f2a65a','#7a3b2e','#ffe08a','Rynek'),p2:scene('#7fb3d5','#4a6b3a','#fff3b0','Wawel'),p3:scene('#5a4a42','#c9b8a6','#e8dccf','Wieliczka'),p4:scene('#9fd3f0','#2f5d3a','#ffffff','Tatras'),p5:scene('#2c3e66','#8a5a44','#f6d365','Varsovie')}
   };
 }
 const Demo = {
-  key:'bourse-papa-demo-v7',
+  key:'bourse-papa-demo-v8',
   async load(){ try{ const j = localStorage.getItem(this.key); if(j) return JSON.parse(j);}catch{} return demoData(); },
   save(){ try{ localStorage.setItem(this.key, JSON.stringify(S)); }catch{} },
   async saveTrip(t){ Object.assign(S.trip,t); this.save(); },
   async addTopUp(u){ S.topups.push({id:uuid(), created_at:new Date().toISOString(), ...u}); this.save(); },
   async delTopUp(id){ S.topups = S.topups.filter(x=>x.id!==id); this.save(); },
   async updExpense(id,f){ Object.assign(S.expenses.find(x=>x.id===id),f); this.save(); },
-  async addInvite(g){ S.invites.push({code:newCode(), greeting:g, created_at:new Date().toISOString(), revoked:false}); this.save(); },
-  async updInvite(code,f){ Object.assign(S.invites.find(x=>x.code===code),f); this.save(); },
+  async updTraveler(id,f){ Object.assign(S.travelers.find(x=>x.user_id===id),f); this.save(); },
   photoUrl(p){ return S.photos[p]; }
 };
 
@@ -248,27 +252,25 @@ const Demo = {
 let sb;
 const Live = {
   async load(){
-    const [t,u,x,i,v] = await Promise.all([
+    const [t,u,x,v] = await Promise.all([
       sb.from('trips').select('*').limit(1).maybeSingle(),
       sb.from('top_ups').select('*').order('created_at'),
       sb.from('expenses').select('*').order('occurred_at',{ascending:false}),
-      sb.from('invites').select('*').order('created_at'),
-      sb.from('travelers').select('*')]);
-    for(const r of [t,u,x,i,v]) if(r.error) throw r.error;
+      sb.from('travelers').select('*').order('joined_at')]);
+    for(const r of [t,u,x,v]) if(r.error) throw r.error;
     const ev = await sb.from('app_events').select('user_id,kind,occurred_at').order('occurred_at',{ascending:false}).limit(10000); if(ev.error) throw ev.error;
     let trip = t.data;
     if(!trip){ const r = await sb.from('trips').insert({}).select().single(); if(r.error) throw r.error; trip = r.data; }
     const paths = x.data.map(e=>e.photo_path).filter(Boolean), photos = {};
     if(paths.length){ const r = await sb.storage.from('souvenirs').createSignedUrls(paths, 3600); (r.data||[]).forEach(p=>photos[p.path]=p.signedUrl); }
-    return {trip, topups:u.data, expenses:x.data, invites:i.data, travelers:v.data, events:ev.data, photos};
+    return {trip, topups:u.data, expenses:x.data, travelers:v.data, events:ev.data, photos};
   },
   async chk(p){ const r = await p; if(r.error) throw r.error; return r; },
   async saveTrip(t){ await this.chk(sb.from('trips').update(t).eq('id',S.trip.id)); },
   async addTopUp(u){ await this.chk(sb.from('top_ups').insert({...u, trip_id:S.trip.id})); },
   async delTopUp(id){ await this.chk(sb.from('top_ups').delete().eq('id',id)); },
   async updExpense(id,f){ await this.chk(sb.from('expenses').update(f).eq('id',id)); },
-  async addInvite(g){ await this.chk(sb.from('invites').insert({code:newCode(), greeting:g, trip_id:S.trip.id})); },
-  async updInvite(code,f){ await this.chk(sb.from('invites').update(f).eq('code',code)); },
+  async updTraveler(id,f){ await this.chk(sb.from('travelers').update(f).eq('user_id',id)); },
   photoUrl(p){ return S.photos[p]; }
 };
 let DB = Demo;
@@ -325,19 +327,28 @@ function renderGallery(){
     .sort((a,b)=> by==='place' ? (a.place||'').localeCompare(b.place||'') || a.occurred_at.localeCompare(b.occurred_at) : a.occurred_at.localeCompare(b.occurred_at));
   $('gal').innerHTML = l.length ? '<div class="gal">' + l.map(e=>`<figure><img alt="${esc(e.place)}" src="${esc(DB.photoUrl(e.photo_path))}"><figcaption><b>${esc(e.place||'Lieu inconnu')}</b><br>${esc(dt(e.occurred_at))}${e.note?' · '+esc(e.note):''}</figcaption></figure>`).join('') + '</div>' : '<p class="empty">Pas encore de photo souvenir.</p>';
 }
+const inviteLink = () => (CONFIG.appUrl || 'https://loematt.github.io/bourse-papa/') + '?invitation=' + encodeURIComponent(S.trip.invite_code || '');
+const inviteMsg = () => `Salut ! 👋\nPour notre voyage${S.trip.destination ? ' à ' + S.trip.destination : ''}, ${S.trip.funder_name||'Papa'} nous confie une bourse.\nTouche ce lien, écris ton surnom, et c'est prêt :\n${inviteLink()}`;
 function renderInvites(){
-  const l = S.invites;
-  $('invList').innerHTML = l.length ? `<table class="stack"><thead><tr><th>Pour</th><th>Code</th><th>Téléphones</th><th>État</th><th></th></tr></thead><tbody>${
-    l.map(i=>{const n = S.travelers.filter(v=>v.invite_code===i.code).length; return `<tr><td><b>${esc(i.greeting)}</b><br><span class="hint">« Salut ${esc(i.greeting)} ! 👋 »</span></td><td><span class="code" style="font-size:22px">${esc(i.code)}</span></td><td>${n ? n + ' connecté' + (n>1?'s':'') : 'Pas encore utilisé'}</td><td>${i.revoked?'<span class="pill">Désactivé</span>':'<span class="pill ok">Actif</span>'}</td><td class="num">${
-      i.revoked ? `<button class="sm" data-reinv="${esc(i.code)}">Réactiver</button>` : `<button class="sm" data-share="${esc(i.code)}">Message à envoyer</button> <button class="sm dan" data-revinv="${esc(i.code)}">Désactiver</button>`}</td></tr>`}).join('')
-  }</tbody></table><p class="hint">« Désactiver » coupe immédiatement l'accès de tous les téléphones qui utilisent ce code.</p>` : '<p class="empty">Aucun voyageur invité.</p>';
+  const on = S.trip.invite_enabled !== false && S.trip.invite_code;
+  $('invBox').innerHTML = on ? `<div class="link" id="invLink">${esc(inviteLink())}</div>
+    <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(inviteMsg()))}">Partager le lien sur WhatsApp</a>
+    <button type="button" id="cpLink">Copier le lien</button></div>
+    <div class="row" style="margin-top:22px"><button class="sm" data-newlink="1">Créer un nouveau lien</button> <button class="sm dan" data-invoff="1">Fermer les inscriptions</button></div>
+    <p class="hint">« Créer un nouveau lien » rend l'ancien inutilisable pour de nouvelles inscriptions. Les voyageurs déjà inscrits gardent leur accès.</p>`
+    : `<p><span class="pill">Inscriptions fermées</span> Le lien ne permet plus de rejoindre le voyage. Les voyageurs déjà inscrits gardent leur accès.</p><div class="row"><button class="pri" data-invon="1">Rouvrir les inscriptions</button></div>`;
+  const l = S.travelers;
+  $('travList').innerHTML = l.length ? `<table class="stack"><thead><tr><th>Surnom</th><th>Inscrit le</th><th>État</th><th></th></tr></thead><tbody>${
+    l.map(v=>`<tr><td><b>${esc(v.nickname)}</b><br><span class="hint">« Salut ${esc(v.nickname)} ! 👋 »</span></td><td>${esc(dt(v.joined_at))}</td><td>${v.revoked?'<span class="pill">Désactivé</span>':'<span class="pill ok">Actif</span>'}</td><td class="num">${
+      v.revoked ? `<button class="sm" data-trvon="${esc(v.user_id)}">Réactiver</button>` : `<button class="sm dan" data-trvoff="${esc(v.user_id)}">Désactiver</button>`}</td></tr>`).join('')
+  }</tbody></table><p class="hint">Un téléphone = une ligne. « Désactiver » coupe immédiatement l'accès de ce téléphone au voyage.</p>` : '<p class="empty">Personne n\'a encore rejoint le voyage. Partagez le lien ci-dessus.</p>';
 }
 /* ---------- Activité ---------- */
 const COLS = ['#F28C38','#E25D5D','#F6C453','#8a6d5c','#c9a27e'];
 const ymd = d => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0'); };
 function renderActivity(){
-  const ev = S.events || [], inv = S.invites;
-  const who = uid => (S.travelers.find(v=>v.user_id===uid)||{}).invite_code;
+  const ev = S.events || [], inv = S.travelers.map(v=>({code:v.user_id, greeting:v.nickname}));
+  const who = uid => uid;
   // jours affichés : du départ au retour (ou aujourd'hui si plus tôt), sinon les 14 derniers jours
   const today = new Date(); let a, b;
   if(S.trip.start_date){ a = new Date(S.trip.start_date+'T12:00'); b = new Date((S.trip.end_date||S.trip.start_date)+'T12:00'); if(today < b && today > a) b = today; }
@@ -356,14 +367,14 @@ function renderActivity(){
   $('aSum').textContent = opens ? `${opens} ouvertures sur ${days.length} jours · ${active.size} voyageur${active.size>1?'s':''} sur ${inv.length} actif${active.size>1?'s':''} les 3 derniers jours affichés.` : 'Aucune ouverture enregistrée pour l\'instant.';
   const since = t => { const m = (Date.now() - new Date(t)) / 6e4; return m < 0 ? dt(t) : m < 60 ? 'il y a ' + Math.max(1,Math.round(m)) + ' min' : m < 1440 ? 'il y a ' + Math.round(m/60) + ' h' : dt(t); };
   $('aKpis').innerHTML = inv.map(i=>{
-    const uids = S.travelers.filter(v=>v.invite_code===i.code).map(v=>v.user_id);
+    const uids = [i.code];
     const mine = ev.filter(e=>uids.includes(e.user_id)), op = mine.filter(e=>e.kind==='open');
     const last = op.reduce((m,e)=>e.occurred_at > m ? e.occurred_at : m, '');
     const ex = S.expenses.filter(e=>!e.deleted_at && uids.includes(e.created_by));
     return `<div class="kpi"><h3><span class="dot" style="background:${col(i.code)}"></span>${esc(i.greeting)}</h3>
-      <div class="last">${last ? 'Dernière ouverture : ' + esc(since(last)) : uids.length ? 'Connecté, pas encore d\'ouverture' : 'Code pas encore utilisé'}</div>
+      <div class="last">${last ? 'Dernière ouverture : ' + esc(since(last)) : 'Inscrit, pas encore d\'ouverture'}</div>
       <dl><dt>Ouvertures</dt><dd>${op.length}</dd>
-      <dt>Dépenses saisies</dt><dd>${ex.length}</dd><dt>Photos ajoutées</dt><dd>${ex.filter(e=>e.photo_path).length}</dd><dt>Cartes MERCI PAPA</dt><dd>${mine.filter(e=>e.kind==='merci').length}</dd></dl></div>`; }).join('') || '<p class="empty">Invitez un voyageur pour voir son activité.</p>';
+      <dt>Dépenses saisies</dt><dd>${ex.length}</dd><dt>Photos ajoutées</dt><dd>${ex.filter(e=>e.photo_path).length}</dd><dt>Cartes MERCI PAPA</dt><dd>${mine.filter(e=>e.kind==='merci').length}</dd></dl></div>`; }).join('') || '<p class="empty">Partagez le lien d\'invitation pour voir l\'activité des voyageurs.</p>';
 }
 function renderAll(){ renderPurse(); renderTrip(); renderTopups(); renderExpenses(); renderGallery(); renderInvites(); renderActivity(); }
 
@@ -408,10 +419,6 @@ $('topForm').addEventListener('submit', e=>{ e.preventDefault();
   act(()=>DB.addTopUp({amount_eur:amt, note:$('uNote').value.trim()}), eur(amt) + ' ajoutés à la bourse.');
   $('topForm').reset();
 });
-$('invForm').addEventListener('submit', e=>{ e.preventDefault();
-  const g = $('iName').value.trim(); if(!g) return;
-  act(()=>DB.addInvite(g), 'Code créé pour ' + g + '.'); $('invForm').reset();
-});
 $('xSearch').addEventListener('input', renderExpenses);
 $('dlgForm').addEventListener('input', e=>{ const f = $('dlgForm'), eu = f.elements.eur; if(!eu) return;
   if(e.target === eu){ eu.dataset.auto = ''; return; }
@@ -444,12 +451,13 @@ document.addEventListener('click', async e=>{
       const before = {entered_currency:x.entered_currency||'PLN', kind:x.kind, amount_pln:x.amount_pln, amount_eur:x.amount_eur, rate:x.rate, occurred_at:x.occurred_at, place:x.place, note:x.note};
       act(()=>DB.updExpense(x.id,{kind, amount_pln: pz2, entered_currency: cur, amount_eur: pe2, rate:+f.get('rate'), occurred_at:new Date(f.get('at')).toISOString(), place:f.get('place').trim(), note:f.get('note').trim()}),
         'Dépense corrigée.', ()=>act(()=>DB.updExpense(x.id,before),'Correction annulée.')); } }
-  if(d.revinv){ if(await ask(`<h2>Désactiver ${esc(d.revinv)} ?</h2><p>Les téléphones qui utilisent ce code n'auront plus accès au voyage.</p>`,'Désactiver')) act(()=>DB.updInvite(d.revinv,{revoked:true}),'Code désactivé.'); }
-  if(d.reinv) act(()=>DB.updInvite(d.reinv,{revoked:false}),'Code réactivé.');
-  if(d.share){ const i = S.invites.find(v=>v.code===d.share);
-    const msg = `Salut ${i.greeting} ! 👋\nPour notre voyage ${S.trip.destination ? 'à ' + S.trip.destination : ''}, ${S.trip.funder_name||'Papa'} nous confie une bourse.\n1. Installe l'application « La bourse de Papa »\n2. Ouvre-la et tape ce code : ${i.code}\nC'est tout !`;
-    await ask(`<h2>Message pour ${esc(i.greeting)}</h2><textarea name="m" rows="9" readonly>${esc(msg)}</textarea><div class="row"><button type="button" id="cp">Copier le message</button></div>`,'Fermer',false);
-  }
+  if(d.trvoff){ const v = S.travelers.find(x=>x.user_id===d.trvoff);
+    if(await ask(`<h2>Désactiver ${esc(v.nickname)} ?</h2><p>Ce téléphone n'aura plus accès au voyage. Vous pourrez le réactiver.</p>`,'Désactiver')) act(()=>DB.updTraveler(v.user_id,{revoked:true}), esc(v.nickname) + ' désactivé.'); }
+  if(d.trvon) act(()=>DB.updTraveler(d.trvon,{revoked:false}),'Voyageur réactivé.');
+  if(d.newlink){ if(await ask(`<h2>Créer un nouveau lien ?</h2><p>L'ancien lien ne permettra plus de s'inscrire. Les voyageurs déjà inscrits gardent leur accès.</p>`,'Créer')) act(()=>DB.saveTrip({invite_code:newCode(), invite_enabled:true}),'Nouveau lien créé.'); }
+  if(d.invoff) act(()=>DB.saveTrip({invite_enabled:false}),'Inscriptions fermées.', ()=>act(()=>DB.saveTrip({invite_enabled:true}),'Inscriptions rouvertes.'));
+  if(d.invon) act(()=>DB.saveTrip({invite_enabled:true, invite_code: S.trip.invite_code || newCode()}),'Inscriptions rouvertes.');
+  if(b.id==='cpLink'){ try{ await navigator.clipboard.writeText(inviteLink()); b.textContent='Copié ✓'; }catch{ b.textContent='Sélectionnez le lien et copiez'; } }
   if(b.id==='cp'){ try{ await navigator.clipboard.writeText(b.closest('form').querySelector('textarea').value); b.textContent='Copié ✓'; }catch{ b.textContent='Sélectionnez le texte et copiez'; } }
 });
 
@@ -470,6 +478,7 @@ async function start(){
   try{ S = await DB.load(); renderAll(); }
   catch(err){ $('bal').textContent = '—'; toast('Impossible de charger les données : ' + (err.message||err)); }
 }
+try{ if('serviceWorker' in navigator && location.protocol==='https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.includes('claudeusercontent')) navigator.serviceWorker.register('admin-sw.js',{scope:'./admin'}).catch(()=>{}); }catch{}
 start().catch(err=>toast('Connexion à la base impossible : ' + (err && err.message || 'vérifiez Internet')));
 }
 </script>
