@@ -86,7 +86,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
 </head>
 <body>
 <header class="purse"><div class="wrap">
-  <div class="top"><span id="tripTitle">La bourse de Papa</span><span><span class="mode" id="mode">Démo</span> <span class="mode" id="ver" title="Version de l'espace admin">v1.5</span></span></div>
+  <div class="top"><span id="tripTitle">La bourse de Papa</span><span><span class="mode" id="mode">Démo</span> <span class="mode" id="ver" title="Version de l'espace admin">v1.6</span></span></div>
   <div class="big" id="bal">— €</div>
   <div class="pln" id="balPln">Solde restant</div>
   <div class="gauge" aria-hidden="true"><i id="gauge" style="width:0"></i></div>
@@ -249,6 +249,7 @@ const Demo = {
   async delTopUp(id){ S.topups = S.topups.filter(x=>x.id!==id); this.save(); },
   async updExpense(id,f){ Object.assign(S.expenses.find(x=>x.id===id),f); this.save(); },
   async updTraveler(id,f){ Object.assign(S.travelers.find(x=>x.user_id===id),f); this.save(); },
+  async delTraveler(id){ S.travelers = S.travelers.filter(x=>x.user_id!==id); S.events = (S.events||[]).filter(e=>e.user_id!==id); this.save(); },
   photoUrl(p){ return S.photos[p]; }
 };
 
@@ -275,6 +276,7 @@ const Live = {
   async delTopUp(id){ await this.chk(sb.from('top_ups').delete().eq('id',id)); },
   async updExpense(id,f){ await this.chk(sb.from('expenses').update(f).eq('id',id)); },
   async updTraveler(id,f){ await this.chk(sb.from('travelers').update(f).eq('user_id',id)); },
+  async delTraveler(id){ await this.chk(sb.from('app_events').delete().eq('user_id',id)); await this.chk(sb.from('travelers').delete().eq('user_id',id)); },
   photoUrl(p){ return S.photos[p]; }
 };
 let DB = Demo;
@@ -353,8 +355,8 @@ function renderInvites(){
   const l = S.travelers;
   $('travList').innerHTML = l.length ? `<table class="stack"><thead><tr><th>Surnom</th><th>Lien ouvert</th><th>Inscrit le</th><th>Appli installée</th><th>État</th><th></th></tr></thead><tbody>${
     l.map(v=>`<tr><td><b>${esc(v.nickname)}</b><br><span class="hint">« Salut ${esc(v.nickname)} ! 👋 »</span></td><td>${esc(dt(first(v.user_id,'visit') || v.joined_at))}</td><td>${esc(dt(v.joined_at))}</td><td>${installed.has(v.user_id) ? '✓ ' + esc(dt(first(v.user_id,'installed'))) : '<span class="hint">Pas encore</span>'}</td><td>${v.revoked?'<span class="pill">Désactivé</span>':'<span class="pill ok">Actif</span>'}</td><td class="num">${
-      v.revoked ? `<button class="sm" data-trvon="${esc(v.user_id)}">Réactiver</button>` : `<button class="sm dan" data-trvoff="${esc(v.user_id)}">Désactiver</button>`}</td></tr>`).join('')
-  }</tbody></table><p class="hint">Un téléphone = une ligne. « Désactiver » coupe immédiatement l'accès de ce téléphone au voyage.</p>` : '<p class="empty">Personne n\'a encore rejoint le voyage. Partagez le lien ci-dessus.</p>';
+      v.revoked ? `<button class="sm" data-trvon="${esc(v.user_id)}">Réactiver</button>` : `<button class="sm" data-trvoff="${esc(v.user_id)}">Désactiver</button>`} <button class="sm dan" data-trdel="${esc(v.user_id)}">Supprimer</button></td></tr>`).join('')
+  }</tbody></table><p class="hint">Un téléphone = une ligne. « Désactiver » coupe immédiatement l'accès de ce téléphone, et vous pouvez le réactiver. « Supprimer » retire la personne de la liste et ses statistiques, mais ses dépenses et ses photos restent dans la bourse.</p>` : '<p class="empty">Personne n\'a encore rejoint le voyage. Partagez le lien ci-dessus.</p>';
 }
 /* ---------- Activité ---------- */
 const COLS = ['#F28C38','#E25D5D','#F6C453','#8a6d5c','#c9a27e'];
@@ -466,6 +468,8 @@ document.addEventListener('click', async e=>{
         'Dépense corrigée.', ()=>act(()=>DB.updExpense(x.id,before),'Correction annulée.')); } }
   if(d.trvoff){ const v = S.travelers.find(x=>x.user_id===d.trvoff);
     if(await ask(`<h2>Désactiver ${esc(v.nickname)} ?</h2><p>Ce téléphone n'aura plus accès au voyage. Vous pourrez le réactiver.</p>`,'Désactiver')) act(()=>DB.updTraveler(v.user_id,{revoked:true}), esc(v.nickname) + ' désactivé.'); }
+  if(d.trdel){ const v = S.travelers.find(x=>x.user_id===d.trdel);
+    if(await ask(`<h2>Supprimer ${esc(v.nickname)} ?</h2><p>${esc(v.nickname)} disparaît de la liste des voyageurs et de l'onglet Activité. Ses dépenses et ses photos restent dans la bourse.</p><p class="hint">Tant que le lien d'invitation est ouvert, cette personne pourra se réinscrire. Pour la bloquer, utilisez plutôt « Désactiver ».</p>`,'Supprimer définitivement')) act(()=>DB.delTraveler(v.user_id), v.nickname + ' supprimé.'); }
   if(d.trvon) act(()=>DB.updTraveler(d.trvon,{revoked:false}),'Voyageur réactivé.');
   if(d.newlink){ if(await ask(`<h2>Créer un nouveau lien ?</h2><p>L'ancien lien ne permettra plus de s'inscrire. Les voyageurs déjà inscrits gardent leur accès.</p>`,'Créer')) act(()=>DB.saveTrip({invite_code:newCode(), invite_enabled:true}),'Nouveau lien créé.'); }
   if(d.invoff) act(()=>DB.saveTrip({invite_enabled:false}),'Inscriptions fermées.', ()=>act(()=>DB.saveTrip({invite_enabled:true}),'Inscriptions rouvertes.'));
