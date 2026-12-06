@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>La bourse de Papa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tendre, familial, très simple ; on parle à Maman, pas à un comptable.
    IDEA: le porte-monnaie de voyage : une grosse étiquette ensoleillée qui dit combien il reste.
@@ -146,6 +146,19 @@ nav button[aria-current=true]{color:var(--brown);font-weight:700;background:var(
 .steps li>span{flex:none;width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:26px;font-weight:700}
 .steps .okb{font-size:13px!important;color:#2b6cdf;width:auto!important;padding:0 8px}
 .later{align-self:center;min-height:52px;padding:0 20px;margin-top:8px;font-size:19px;font-weight:700;color:var(--soft);text-decoration:underline}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mtile{position:relative;aspect-ratio:1;border-radius:18px;background:var(--line) center/cover;overflow:hidden;border:4px solid transparent}
+.mtile.on{border-color:var(--or)}
+.mtile small{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;color:#fff;font-size:14px;text-align:left;background:linear-gradient(#0000,#000a)}
+.mchk{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#fffc;border:3px solid #fff;display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--brown)}
+.mtile.on .mchk{background:var(--or)}
+.mbtn{width:100%;margin-top:6px;display:grid;place-items:center;text-decoration:none}
+.mcard{width:100%;max-width:440px;align-self:center;border-radius:12px;box-shadow:0 8px 24px -8px #0006}
+.mtext{width:100%;min-height:130px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:18px;background:var(--card);color:var(--ink)}
+.mhead{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mhead .gi,.gi{font-size:72px;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--sun))}
+.mfall{background:var(--card);border:2px dashed var(--or);border-radius:16px;padding:12px 14px}
+.mc{text-align:center}
 .join{z-index:25;justify-content:center;gap:10px}.join .gs{flex:0 0 auto}
 .nick{width:min(100%,440px);font:inherit;font-size:26px;text-align:center;padding:14px 16px;border-radius:18px;border:3px solid var(--or);background:var(--card);color:var(--ink)}
 .nick:focus{outline:3px solid var(--sun);outline-offset:2px}
@@ -161,6 +174,7 @@ nav button[aria-current=true]{color:var(--brown);font-weight:700;background:var(
 <div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Petit guide"><div class="gtop"><button data-gskip>Passer</button></div><div class="gslides" id="gslides"></div><div class="gdots" id="gdots"></div><button class="gnext" data-gnext>Suivant 👉</button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
 <input type="file" id="file" accept="image/*" capture="environment" hidden>
+<script src="merci-papa.js"></script>
 <script>
 {
 /* Mode réel (site GitHub Pages, branché sur Supabase) ou démo (aperçu Claude, données d'exemple) */
@@ -170,7 +184,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.11'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.12'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -510,7 +524,11 @@ document.addEventListener('click',e=>{
  else if('close' in d)closeSheet();
  else if('undo' in d){S.exp=S.exp.filter(x=>x.id!==lastId);save();closeSheet();render()}
  else if(d.open)detail(d.open);
- else if('merci' in d){openSheet(`<button class="close" data-close>✕ Fermer</button><p class="q">Merci ${esc(S.trip.papa)} ❤️</p><p>Bientôt ici : choisir des photos, fabriquer une jolie carte postale et l'envoyer à ${esc(S.trip.papa)} sur WhatsApp.</p><p class="note">Écran en cours de préparation dans un autre volet du projet.</p>`)}
+ else if('merci' in d)merciStart();
+ else if(d.pick){mPick(d.pick)}
+ else if('mcreate' in d)mCreate();
+ else if('msend' in d)mSend();
+ else if('mback' in d)merciView();
  else if('guide' in d)openGuide();
  else if('install2' in d){if(installEvt){const ev=installEvt;installEvt=null;ev.prompt();ev.userChoice.finally(render)}}
  else if(d.seg){seg=d.seg;render()}
@@ -518,6 +536,46 @@ document.addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;if(e.key==='Escape')closeSheet();
  else if(sIn.querySelector('[data-k]')){if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key===','||e.key==='.')key(',');else if(e.key==='Backspace')key('⌫');else if(e.key==='Enter')saveExp()}});
+/* ----- MERCI PAPA ❤️ : choisir 1 à 4 photos → carte postale → partage WhatsApp (module merci-papa.js) ----- */
+let mSel=[],mCard=null,mBlob=null,mText='';
+const MP=()=>window.MerciPapa;
+function merciStart(){mSel=[];mCard=null;mBlob=null;merciView()}
+function merciView(){
+ if(!MP()){openSheet(`<button class="close" data-close>✕ Fermer</button><p class="q">Oups 😕</p><p>La carte postale n'a pas pu se charger. Réessaie avec du réseau.</p>`);return}
+ const ph=MP().photosFrom(S);
+ if(!ph.length){openSheet(`<button class="close" data-close>✕ Fermer</button><div class="mhead"><div class="gi">📷</div><p class="q">Merci ${esc(S.trip.papa)} ❤️</p>
+  <p>Pas encore de photo souvenir ! Quand tu ajoutes une dépense, appuie sur « Ajouter une photo ». Elle apparaîtra ici pour ta carte postale.</p></div>`);return}
+ openSheet(`<button class="close" data-close>✕ Fermer</button><p class="q">Merci ${esc(S.trip.papa)} ❤️</p>
+ <p class="hint">Touche 1 à 4 photos pour ta carte postale</p>
+ <div class="mgrid">${ph.map(p=>{const on=mSel.includes(p.id);return `<button class="mtile${on?' on':''}" data-pick="${esc(p.id)}" aria-pressed="${on}" style="background-image:url('${esc(p.src)}')"><span class="mchk">${on?'✓':''}</span><small>${esc(p.city)} · ${p.date.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>
+ <button class="ok mbtn" data-mcreate ${mSel.length?'':'disabled'}>💌 CRÉER MA CARTE${mSel.length?` (${mSel.length})`:''}</button>`);
+}
+function mPick(id){const i=mSel.indexOf(id);if(i>=0)mSel.splice(i,1);else if(mSel.length<4)mSel.push(id);
+ const sc=sheet.scrollTop;merciView();sheet.scrollTop=sc}
+async function mCreate(){
+ const all=MP().photosFrom(S),list=mSel.map(id=>all.find(p=>p.id===id)).filter(Boolean);if(!list.length)return;
+ openSheet(`<div class="mhead" style="margin:auto"><div class="gi">🎨</div><p class="q">Je peins ta carte…</p></div>`);
+ try{mCard=await MP().makeCard(list,S.trip);mBlob=await new Promise((ok,ko)=>mCard.toBlob(b=>b?ok(b):ko(new Error('blob')),'image/jpeg',.9));
+  mText=MP().defaultMessage(list,S.trip);mReady()}
+ catch(e){console.warn(e);openSheet(`<button class="close" data-mback>‹ Retour</button><p class="q">Oups 😕</p><p>Je n'ai pas réussi à fabriquer la carte avec ces photos. Vérifie le réseau et réessaie.</p>`)}
+}
+function mReady(extra){
+ openSheet(`<button class="close" data-mback>‹ Changer les photos</button>
+ <img class="mcard" src="${mCard.toDataURL('image/jpeg',.85)}" alt="Carte postale Merci ${esc(S.trip.papa)}">
+ <label class="hint" for="mtext">Ton petit mot (tu peux le changer)</label><textarea id="mtext" class="mtext">${esc(mText)}</textarea>
+ ${extra||''}
+ <button class="ok mbtn" data-msend>📲 ENVOYER À ${esc(S.trip.papa.toUpperCase())}</button>
+ <p class="hint mc">Choisis <b>WhatsApp</b>, puis <b>${esc(S.trip.papa)}</b>, et appuie sur Envoyer.${IOS?' Ton petit mot est déjà copié : appuie longtemps dans le message puis « Coller ».':''}</p>`);
+}
+async function mSend(){
+ mText=document.getElementById('mtext')?.value||mText;
+ const r=await MP().send(mBlob,mText,S.trip);
+ if(r==='shared')openSheet(`<div class="mhead" style="margin:auto"><div class="gi">😘</div><p class="q">Bravo !</p><p>Ta carte est partie. ${esc(S.trip.papa)} va être ravi !</p><button class="ok mbtn" data-close>OK</button></div>`);
+ else if(r==='fallback'){
+  const wa=MP().waLink(mText,S.trip);
+  mReady(`<div class="mfall"><p><b>Ton téléphone ne sait pas partager l'image directement.</b></p><p>1. Appuie longtemps sur la carte ci-dessus puis « Enregistrer l'image ».<br>2. Ouvre WhatsApp avec ton petit mot, puis ajoute l'image avec le trombone 📎.</p>
+   <a class="ok mbtn mwa" href="${esc(wa)}" target="_blank" rel="noopener">💬 OUVRIR WHATSAPP</a></div>`)}
+}
 /* ----- Petit guide (tutoiement + un peu d'humour), montré une fois, à revoir via ❓ ----- */
 const G=()=>[
  ['💰',`Bienvenue ${esc(S.trip.greet)} !`,`Le gros chiffre sur la carte orange, c'est ce qu'il reste dans la bourse de ${esc(S.trip.papa)}. La jauge se vide quand on dépense.`,`Pas besoin de la surveiller toutes les 5 minutes : elle ne part pas en vacances sans toi 😄`],
