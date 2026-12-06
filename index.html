@@ -110,6 +110,10 @@ nav button[aria-current=true]{color:var(--brown);font-weight:700;background:var(
 .keys button:active{background:var(--line)}
 .photo{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px;border-radius:18px;border:2px dashed var(--line);font-weight:700;font-size:19px}
 .photo .th{width:48px;height:48px}
+.cam{flex:1;display:flex;flex-direction:column;gap:12px}.cam video{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:20px;background:#000}
+.shoot{align-self:center;width:86px;height:86px;border-radius:50%;background:var(--or);border:6px solid var(--sun);font-size:34px}
+.cam .row2{display:flex;gap:10px}.cam .row2 button{flex:1;min-height:56px;border-radius:16px;background:var(--line);font-weight:700;font-size:18px}
+.oops{background:var(--sun);color:var(--brown);border-radius:16px;padding:10px 14px;font-weight:700;margin:6px 0}
 .ok{min-height:80px;border-radius:22px;background:var(--ok);color:#fff;font-size:26px;font-weight:700}
 .ok:disabled{opacity:.35}
 .done{align-items:center;justify-content:center;text-align:center}
@@ -176,7 +180,7 @@ nav button[aria-current=true]{color:var(--brown);font-weight:700;background:var(
 <nav><div id="nav"></div></nav>
 <div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Petit guide"><div class="gtop"><button data-gskip>Passer</button></div><div class="gslides" id="gslides"></div><div class="gdots" id="gdots"></div><button class="gnext" data-gnext>Suivant 👉</button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
-<input type="file" id="file" accept="image/*" capture="environment" hidden>
+<input type="file" id="file" accept="image/*" hidden>
 <script src="merci-papa.js"></script>
 <script>
 {
@@ -187,7 +191,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.13'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.14'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -306,7 +310,7 @@ let amt='',photo=null,pos=null,mode=null,cur='PLN',editId=null;
 const mineOf=x=>!LIVE||x.mine===true||!x.srv;
 const sheet=document.getElementById('sheet'),sIn=document.getElementById('sheetIn');
 function openSheet(html){sIn.innerHTML=html;sheet.classList.add('on');sheet.scrollTop=0}
-function closeSheet(){editId=null;sheet.classList.remove('on');sIn.innerHTML=''}
+function closeSheet(){editId=null;dropDraft();sheet.classList.remove('on');sIn.innerHTML=''}
 const num=()=>parseFloat(amt.replace(',','.'))||0;
 function chooseView(){
  return `<button class="close" data-close>✕ Annuler</button><p class="q">Comment avez-vous payé ?</p>
@@ -360,7 +364,7 @@ function delExp(id){
  save();closeSheet();render();trySync(300);
 }
 function saveExp(){
- if(editId)return saveEdit();
+ dropDraft();if(editId)return saveEdit();
  const n=r2(num());if(!n||!mode)return;const R=S.trip.rate;
  /* Tout se saisit en zł (on paie toujours en zlotys) ; l'€ est calculé au taux de l'admin, qui peut le corriger */
  const eu=cur==='EUR';
@@ -389,13 +393,38 @@ function detail(id){
  <dt>Envoi</dt><dd>${x.synced?'Envoyée à tous':'En attente de réseau'}</dd></dl>
  ${mineOf(x)?`<div class="dact"><button class="ok" data-edit="${esc(x.id)}">✏️ Modifier</button><button class="delb" data-del="${esc(x.id)}">🗑️ Supprimer</button></div>`:''}`);
 }
-/* Photo : réduite à 900 px pour tenir dans le téléphone */
+/* Photo : réduite à 900 px pour tenir dans le téléphone.
+   v1.14 : on prend la photo DANS l'appli (caméra intégrée). Avant, Android ouvrait l'appareil photo à part
+   et pouvait fermer l'appli faute de mémoire : la photo et le montant étaient perdus. */
 const file=document.getElementById('file');
-file.addEventListener('change',()=>{const f=file.files[0];file.value='';if(!f)return;
+const DRAFT='bourse-papa-draft';
+const keepDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify({at:Date.now(),amt,mode,cur,pos,editId}))}catch(e){}};
+const dropDraft=()=>{try{localStorage.removeItem(DRAFT)}catch(e){}};
+function pickFile(){keepDraft();file.click()}
+file.addEventListener('cancel',()=>dropDraft());
+function shrink(src,w,h){const m=900,k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+ c.getContext('2d').drawImage(src,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.72);c.width=c.height=0;return u}
+function gotPhoto(u){photo=u;dropDraft();if(sheet.classList.contains('on'))sIn.innerHTML=addView()}
+file.addEventListener('change',async()=>{const f=file.files[0];file.value='';if(!f){dropDraft();return}
+ try{ /* décodage directement en petit quand c'est possible : beaucoup moins de mémoire */
+  if(window.createImageBitmap){let b;try{b=await createImageBitmap(f,{resizeWidth:900,resizeQuality:'medium',imageOrientation:'from-image'})}catch(e){b=await createImageBitmap(f)}
+   gotPhoto(shrink(b,b.width,b.height));b.close&&b.close();return}
+ }catch(e){}
  const url=URL.createObjectURL(f),img=new Image();
- img.onload=()=>{const m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(url);if(sIn.querySelector('[data-save]'))sIn.innerHTML=addView()};
- img.src=url});
+ img.onload=()=>{gotPhoto(shrink(img,img.naturalWidth,img.naturalHeight));URL.revokeObjectURL(url)};
+ img.onerror=()=>{URL.revokeObjectURL(url);dropDraft()};img.src=url});
+let camStream=null;
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
+async function openCam(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return pickFile();
+ sIn.innerHTML=`<div class="cam"><button class="close" data-camback>✕ Retour</button><video id="camv" playsinline muted autoplay></video>
+ <button class="shoot" data-shoot aria-label="Prendre la photo">📸</button><div class="row2"><button data-gallery>🖼️ Choisir dans mes photos</button></div></div>`;
+ try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
+  const v=document.getElementById('camv');if(!v){stopCam();return}v.srcObject=camStream;await v.play().catch(()=>{})}
+ catch(e){stopCam();sIn.innerHTML=addView();pickFile()} /* caméra refusée : on passe par le choix de photo */
+}
+function shoot(){const v=document.getElementById('camv');if(!v||!v.videoWidth)return;
+ const u=shrink(v,v.videoWidth,v.videoHeight);stopCam();gotPhoto(u)}
 
 /* Statistiques d'usage pour l'admin (table app_events) : ouverture (au plus 1 fois / 5 min) et MERCI PAPA.
    Rangées dans la même file hors connexion que les dépenses ; aucun outil de suivi externe. */
@@ -564,9 +593,12 @@ document.addEventListener('click',e=>{
  else if(d.k)key(d.k);
  else if(d.cur){cur=d.cur;sIn.innerHTML=addView()}
  else if(d.mode){mode=d.mode;if(!editId)amt='';sIn.innerHTML=addView()}
- else if('photo' in d)file.click();
+ else if('photo' in d)openCam();
+ else if('shoot' in d)shoot();
+ else if('gallery' in d){stopCam();pickFile()}
+ else if('camback' in d){stopCam();sIn.innerHTML=addView()}
  else if('save' in d)saveExp();
- else if('close' in d)closeSheet();
+ else if('close' in d){stopCam();closeSheet()}
  else if('undo' in d){S.exp=S.exp.filter(x=>x.id!==lastId);save();closeSheet();render()}
  else if(d.open)detail(d.open);
  else if(d.edit)startEdit(d.edit);
@@ -645,6 +677,11 @@ let st;track.addEventListener('scroll',()=>{const w=track.clientWidth;if(!w)retu
 addEventListener('resize',()=>{clearTimeout(st);st=setTimeout(()=>goTo(view,false),100)});
 render();trackStart();logEvent('open');gate();trySync();
 if(!S.guideSeen&&(!LIVE||S.joined))openGuide(); /* sinon : juste après le surnom */
+/* L'appli a été fermée pendant une photo (Android, mémoire) : on rouvre la saisie là où elle en était */
+try{const dr=JSON.parse(localStorage.getItem(DRAFT));dropDraft();
+ if(dr&&Date.now()-dr.at<15*60000&&dr.mode&&(!dr.editId||S.exp.some(e=>e.id===dr.editId))){
+  ({amt,mode,cur,pos,editId}=dr);photo=editId?(S.exp.find(e=>e.id===editId).photo||null):null;openSheet(addView());
+  sIn.querySelector('.q')?.insertAdjacentHTML('afterend','<p class="oops">😅 Ton téléphone a fermé l\'appli pendant la photo. Ton montant est gardé, réessaie 📸</p>')}}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
