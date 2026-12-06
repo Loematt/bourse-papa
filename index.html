@@ -183,7 +183,7 @@ nav button[aria-current=true]{color:var(--brown);font-weight:700;background:var(
 <div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Petit guide"><div class="gtop"><button data-gskip>Passer</button></div><div class="gslides" id="gslides"></div><div class="gdots" id="gdots"></div><button class="gnext" data-gnext>Suivant 👉</button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
-<script src="merci-papa.js"></script>
+<script src="merci-papa.js?v=1.16"></script>
 <script>
 {
 /* Mode réel (site GitHub Pages, branché sur Supabase) ou démo (aperçu Claude, données d'exemple) */
@@ -193,7 +193,7 @@ const KEY=LIVE?'bourse-papa-live-v1':'bourse-papa-v4';
 /* Clé publique (publishable) : sans risque dans le code, les règles d'accès sont dans la base */
 const SUPA={url:'https://gsxbhvleqqtcicdhhvqc.supabase.co',key:'sb_publishable_NiSUCE5LYb1Kc4t-6DIcIA_2AWiart5',
  lib:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js'};
-const VERSION='v1.15'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
+const VERSION='v1.16'; /* à incrémenter à chaque livraison, avec le cache de sw.js */
 const K={card:['💳','Carte'],atm:['🏧','Retrait']};
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',

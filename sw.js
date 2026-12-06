@@ -1,6 +1,7 @@
 // Garde l'application disponible hors connexion (cache d'abord, réseau ensuite).
-const C='bourse-papa-v1.15' /* = VERSION de index.html */,F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','favicon.svg','favicon-32.png','merci-papa.js'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
+// Les fichiers sont toujours relus sur le réseau à l'installation (cache:'reload') ; merci-papa.js porte la version dans son adresse.
+const C='bourse-papa-v1.16' /* = VERSION de index.html */,F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','favicon.svg','favicon-32.png','merci-papa.js?v=1.16'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
  const u=new URL(e.request.url);
